@@ -1,0 +1,42 @@
+graph TB
+    subgraph "Oracle to SQL Server Conversion Toolkit"
+        A[CLI Interface] --> B(Conversion Engine)
+        B --> C[Artifact Converter]
+        B --> D[Data Type Mapper]
+        B --> E[Function Catalog]
+        B --> F[Validation Pipeline]
+        B --> G[Plugin Loader]
+        B --> H[Configuration Loader]
+        B --> I[Logging System]
+        G --> J[Plugin Modules]
+        H --> K[Configuration Files]
+        F --> L[Validators]
+        C --> D
+        C --> E
+    end
+    
+    subgraph "External Systems"
+        M[User] -->|"Executes"| A
+        N[Oracle SQL<br/>Artifacts] -->|"Input"| A
+        A -->|"Output"| O[Converted SQL<br/>Artifacts]
+        K -->|"Configuration"| P[Configuration<br/>Files]
+        J -->|"Extensions"| Q[Plugin<br/>Repository]
+    end
+    
+    style A fill:#FFE4C4,stroke:#333
+    style B fill:#FFB6C1,stroke:#333
+    style C fill:#98FB98,stroke:#333
+    style D fill:#98FB98,stroke:#333
+    style E fill:#98FB98,stroke:#333
+    style F fill:#98FB98,stroke:#333
+    style G fill:#98FB98,stroke:#333
+    style H fill:#98FB98,stroke:#333
+    style I fill:#98FB98,stroke:#333
+    style J fill:#87CEEB,stroke:#333
+    style K fill:#87CEEB,stroke:#333
+    style L fill:#98FB98,stroke:#333
+    style M fill:#FFE4C4,stroke:#333
+    style N fill:#87CEEB,stroke:#333
+    style O fill:#87CEEB,stroke:#333
+    style P fill:#87CEEB,stroke:#333
+    style Q fill:#87CEEB,stroke:#333

@@ -1,0 +1,1 @@
+INSERT INTO BARRIER_TYPE VALUES(5,'Conductor Casing');

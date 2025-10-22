@@ -1,0 +1,40 @@
+graph TB
+    subgraph "Development Environment"
+        A[Developer Workstation] --> B[Python 3.11+ Environment]
+        B --> C[Oracle to SQL Server<br/>Conversion Toolkit]
+        C --> D[Source Code Repository]
+        C --> E[Test Suite]
+        C --> F[Documentation]
+    end
+    
+    subgraph "Production Environment"
+        G[Build Server] --> H[Packaged Application]
+        H --> I[Target Deployment<br/>Environment]
+        I --> J[Converted SQL Artifacts]
+        I --> K[Configuration Files]
+        I --> L[Plugin Modules]
+    end
+    
+    subgraph "External Systems"
+        M[Oracle Database<br/>Artifacts] -->|"Input"| I
+        I -->|"Output"| N[SQL Server<br/>Database]
+        O[Plugin Repository] -->|"Extensions"| I
+        P[Configuration<br/>Management] -->|"Settings"| I
+    end
+    
+    style A fill:#FFE4C4,stroke:#333
+    style B fill:#98FB98,stroke:#333
+    style C fill:#FFB6C1,stroke:#333
+    style D fill:#87CEEB,stroke:#333
+    style E fill:#87CEEB,stroke:#333
+    style F fill:#87CEEB,stroke:#333
+    style G fill:#FFE4C4,stroke:#333
+    style H fill:#98FB98,stroke:#333
+    style I fill:#FFB6C1,stroke:#333
+    style J fill:#87CEEB,stroke:#333
+    style K fill:#87CEEB,stroke:#333
+    style L fill:#87CEEB,stroke:#333
+    style M fill:#87CEEB,stroke:#333
+    style N fill:#87CEEB,stroke:#333
+    style O fill:#87CEEB,stroke:#333
+    style P fill:#87CEEB,stroke:#333

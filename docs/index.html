@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oracle to SQL Server Conversion Toolkit - C4 Architecture</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border: #dee2e6;
+            --shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fb;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-list {
+            list-style: none;
+        }
+        
+        .card-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .card-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .card-list a {
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-list a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .level-1 { background: #ffebee; color: #c62828; }
+        .level-2 { background: #e8f5e9; color: #2e7d32; }
+        .level-3 { background: #e3f2fd; color: #1565c0; }
+        .level-4 { background: #f3e5f5; color: #6a1b9a; }
+        .level-d { background: #fff3e0; color: #ef6c00; }
+        
+        .featured {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+            color: white;
+        }
+        
+        .featured .card-header {
+            background: transparent;
+        }
+        
+        .featured .card-list a {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .featured .card-list a:hover {
+            color: white;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        .metric-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Diagram Gallery Styles */
+        .gallery {
+            margin: 3rem 0;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .diagram-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .diagram-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+        
+        .diagram-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            background: #f8f9fa;
+            padding: 1rem;
+        }
+        
+        .diagram-info {
+            padding: 1.5rem;
+        }
+        
+        .diagram-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .diagram-source {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-gallery {
+            display: block;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>🏗️ Oracle to SQL Server Conversion Toolkit</h1>
+                <p class="subtitle">C4 Architecture Documentation Dashboard</p>
+                <div class="badges">
+                    <div class="badge">Python 3.11+</div>
+                    <div class="badge">C4 Architecture</div>
+                    <div class="badge">Plugin-based</div>
+                    <div class="badge">MIT License</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="metrics">
+            <div class="metric-card">
+                <div class="metric-value">12</div>
+                <div class="metric-label">Core Modules</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">4</div>
+                <div class="metric-label">C4 Levels</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">7</div>
+                <div class="metric-label">Documentation Files</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">20</div>
+                <div class="metric-label">Rendered Diagrams</div>
+            </div>
+        </div>
+        
+        <div class="dashboard">
+            <div class="card featured">
+                <div class="card-header">
+                    🌟 Recommended Documentation
+                </div>
+                <div class="card-body">
+                    <ul class="card-list">
+                        <li>
+                            <a href="C4_Dashboard.md">
+                                C4 Dashboard
+                                <span class="level-badge level-d">Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="C4_Navigation.md">
+                                C4 Navigation
+                                <span class="level-badge level-d">Navigation</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    📊 C4 Model Levels
+                </div>
+                <div class="card-body">
+                    <ul class="card-list">
+                        <li>
+                            <a href="C4_Context.md">
+                                Level 1: Context
+                                <span class="level-badge level-1">L1</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="C4_Container.md">
+                                Level 2: Containers
+                                <span class="level-badge level-2">L2</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="C4_Component.md">
+                                Level 3: Components
+                                <span class="level-badge level-3">L3</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="C4_Deployment.md">
+                                Level 4: Deployment
+                                <span class="level-badge level-4">L4</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    🎨 Beautiful Viewers
+                </div>
+                <div class="card-body">
+                    <ul class="card-list">
+                        <li>
+                            <a href="Beautiful_C4_Viewer.md">
+                                Beautiful C4 Viewer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="Enhanced_C4_Viewer.md">
+                                Enhanced C4 Viewer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="C4_KeyComponents.md">
+                                Key Components
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Diagram Gallery -->
+        <div class="gallery">
+            <div class="gallery-header">
+                <h2>📐 Rendered Architecture Diagrams</h2>
+                <p>Visual representations of the C4 architecture model</p>
+                <a href="diagram_gallery.html" class="btn btn-secondary btn-gallery">View Complete Diagram Gallery →</a>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- C4 Context Diagram -->
+                <div class="diagram-card">
+                    <img src="../diagrams/C4_Context_diagram_1.png" alt="C4 Context Diagram" class="diagram-image">
+                    <div class="diagram-info">
+                        <h3 class="diagram-title">C4 Context Diagram</h3>
+                        <p class="diagram-source">Source: C4_Context.md</p>
+                        <a href="C4_Context.md" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- C4 Container Diagram -->
+                <div class="diagram-card">
+                    <img src="../diagrams/C4_Container_diagram_1.png" alt="C4 Container Diagram" class="diagram-image">
+                    <div class="diagram-info">
+                        <h3 class="diagram-title">C4 Container Diagram</h3>
+                        <p class="diagram-source">Source: C4_Container.md</p>
+                        <a href="C4_Container.md" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- C4 Component Diagram -->
+                <div class="diagram-card">
+                    <img src="../diagrams/C4_Component_diagram_1.png" alt="C4 Component Diagram" class="diagram-image">
+                    <div class="diagram-info">
+                        <h3 class="diagram-title">C4 Component Diagram</h3>
+                        <p class="diagram-source">Source: C4_Component.md</p>
+                        <a href="C4_Component.md" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- C4 Deployment Diagram -->
+                <div class="diagram-card">
+                    <img src="../diagrams/C4_Deployment_diagram_1.png" alt="C4 Deployment Diagram" class="diagram-image">
+                    <div class="diagram-info">
+                        <h3 class="diagram-title">C4 Deployment Diagram</h3>
+                        <p class="diagram-source">Source: C4_Deployment.md</p>
+                        <a href="C4_Deployment.md" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- C4 Dashboard Main Diagram -->
+                <div class="diagram-card">
+                    <img src="../diagrams/C4_Dashboard_diagram_1.png" alt="C4 Dashboard Context" class="diagram-image">
+                    <div class="diagram-info">
+                        <h3 class="diagram-title">Dashboard Context View</h3>
+                        <p class="diagram-source">Source: C4_Dashboard.md</p>
+                        <a href="C4_Dashboard.md" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- C4 Dashboard Container Diagram -->
+                <div class="diagram-card">
+                    <img src="../diagrams/C4_Dashboard_diagram_3.png" alt="C4 Dashboard Container" class="diagram-image">
+                    <div class="diagram-info">
+                        <h3 class="diagram-title">Dashboard Container View</h3>
+                        <p class="diagram-source">Source: C4_Dashboard.md</p>
+                        <a href="C4_Dashboard.md" class="btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    📚 Supporting Documents
+                </div>
+                <div class="card-body">
+                    <ul class="card-list">
+                        <li>
+                            <a href="C4_Architecture.md">
+                                Architecture Summary
+                            </a>
+                        </li>
+                        <li>
+                            <a href="C4_Summary.md">
+                                Documentation Summary
+                            </a>
+                        </li>
+                        <li>
+                            <a href="C4_Levels.md">
+                                C4 Levels Explanation
+                            </a>
+                        </li>
+                        <li>
+                            <a href="README_C4.md">
+                                C4 Documentation Guide
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    👥 User Guides
+                </div>
+                <div class="card-body">
+                    <ul class="card-list">
+                        <li>
+                            <a href="HumanOperatorGuide.md">
+                                Human Operator Guide
+                            </a>
+                        </li>
+                        <li>
+                            <a href="AIContributorGuide.md">
+                                AI Contributor Guide
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    📋 Specification
+                </div>
+                <div class="card-body">
+                    <ul class="card-list">
+                        <li>
+                            <a href="../OracleToSqlServerConversionSpec.md">
+                                Conversion Specification
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../TASKS.md">
+                                Task Tracking
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Oracle to SQL Server Conversion Toolkit - C4 Architecture Documentation</p>
+            <p>This documentation provides a comprehensive view of the system architecture using the C4 model.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "environment": "default",
+  "confidence": 0.4545454545454546,
+  "diagnostics": [
+    {
+      "code": "VALIDATION_MISSING_CREATE",
+      "message": "Artifact RunAll lacks CREATE statement.",
+      "severity": "ERROR",
+      "artifact": null,
+      "remediation": null,
+      "snippet": null,
+      "plugin": null
+    },
+    {
+      "code": "VALIDATION_MISSING_CREATE",
+      "message": "Artifact RunAllAndExit lacks CREATE statement.",
+      "severity": "ERROR",
+      "artifact": null,
+      "remediation": null,
+      "snippet": null,
+      "plugin": null
+    },
+    {
+      "code": "VALIDATION_MISSING_CREATE",
+      "message": "Artifact Task-2120 lacks CREATE statement.",
+      "severity": "ERROR",
+      "artifact": null,
+      "remediation": null,
+      "snippet": null,
+      "plugin": null
+    },
+    {
+      "code": "VALIDATION_MISSING_CREATE",
+      "message": "Artifact Task-2238 lacks CREATE statement.",
+      "severity": "ERROR",
+      "artifact": null,
+      "remediation": null,
+      "snippet": null,
+      "plugin": null
+    },
+    {
+      "code": "VALIDATION_MISSING_CREATE",
+      "message": "Artifact Task-2242 lacks CREATE statement.",
+      "severity": "ERROR",
+      "artifact": null,
+      "remediation": null,
+      "snippet": null,
+      "plugin": null
+    },
+    {
+      "code": "VALIDATION_MISSING_CREATE",
+      "message": "Artifact Task-2243 lacks CREATE statement.",
+      "severity": "ERROR",
+      "artifact": null,
+      "remediation": null,
+      "snippet": null,
+      "plugin": null
+    }
+  ]
+}

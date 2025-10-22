@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ora2mssql"
+version = "0.1.0"
+description = "Oracle to SQL Server conversion toolkit"
+authors = [{name = "Migration Team"}]
+readme = "OracleToSqlServerConversionSpec.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra"
+testpaths = ["tests"]

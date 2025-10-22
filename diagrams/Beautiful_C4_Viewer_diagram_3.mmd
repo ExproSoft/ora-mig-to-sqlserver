@@ -1,0 +1,62 @@
+graph TB
+    subgraph "Conversion Engine"
+        A[ConversionEngine] --> B[ArtifactConverter]
+        A --> C[DataTypeMapper]
+        A --> D[FunctionCatalog]
+        A --> E[ValidationPipeline]
+        A --> F[PluginLoader]
+        A --> G[ConfigLoader]
+        A --> H[JsonLogger]
+        
+        B --> C
+        B --> D
+        B --> I[_convert_oracle_to_sqlserver]
+        B --> J[_add_schema_prefix_to_create_statements]
+        B --> K[_add_schema_prefix_to_references]
+        
+        I --> L[_convert_decode_to_case]
+        I --> M[_convert_create_or_replace]
+        I --> N[_convert_oracle_datatypes]
+        I --> O[_convert_comment_syntax]
+        I --> P[_convert_oracle_keep_syntax]
+        I --> Q[_convert_oracle_outer_join]
+        I --> R[_convert_oracle_keywords]
+        I --> S[_fix_table_creation]
+        I --> T[_fix_insert_statements]
+        I --> U[_fix_schema_prefixing]
+        
+        E --> V[syntax_validator]
+        E --> W[confidence_score]
+        
+        F --> X[Plugin Modules]
+        
+        C --> Y[MappingRule]
+        D --> Z[Translation]
+    end
+    
+    style A fill:#FFE4C4,stroke:#333
+    style B fill:#98FB98,stroke:#333
+    style C fill:#98FB98,stroke:#333
+    style D fill:#98FB98,stroke:#333
+    style E fill:#98FB98,stroke:#333
+    style F fill:#98FB98,stroke:#333
+    style G fill:#98FB98,stroke:#333
+    style H fill:#98FB98,stroke:#333
+    style I fill:#87CEEB,stroke:#333
+    style J fill:#87CEEB,stroke:#333
+    style K fill:#87CEEB,stroke:#333
+    style L fill:#DDA0DD,stroke:#333
+    style M fill:#DDA0DD,stroke:#333
+    style N fill:#DDA0DD,stroke:#333
+    style O fill:#DDA0DD,stroke:#333
+    style P fill:#DDA0DD,stroke:#333
+    style Q fill:#DDA0DD,stroke:#333
+    style R fill:#DDA0DD,stroke:#333
+    style S fill:#DDA0DD,stroke:#333
+    style T fill:#DDA0DD,stroke:#333
+    style U fill:#DDA0DD,stroke:#333
+    style V fill:#DDA0DD,stroke:#333
+    style W fill:#DDA0DD,stroke:#333
+    style X fill:#87CEEB,stroke:#333
+    style Y fill:#87CEEB,stroke:#333
+    style Z fill:#87CEEB,stroke:#333

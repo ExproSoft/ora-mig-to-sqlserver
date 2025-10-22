@@ -1,0 +1,7 @@
+CREATE PROCEDURE update_employee AS
+BEGIN
+  UPDATE employees SET last_updated = SYSDATE;
+EXCEPTION
+  WHEN OTHERS THEN
+    NULL;
+END;

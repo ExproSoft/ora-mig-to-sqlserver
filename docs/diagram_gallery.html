@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagram Gallery - Oracle to SQL Server Conversion Toolkit</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border: #dee2e6;
+            --shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fb;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .nav-back {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-back:hover {
+            background: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+        }
+        
+        .gallery {
+            margin: 2rem 0;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .diagram-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            color: var(--secondary);
+        }
+        
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .diagram-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .diagram-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+        
+        .diagram-image {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background: #f8f9fa;
+            padding: 1rem;
+        }
+        
+        .diagram-info {
+            padding: 1.5rem;
+        }
+        
+        .diagram-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .diagram-source {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+        
+        .diagram-description {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            text-decoration: none;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .diagram-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>📐 Diagram Gallery</h1>
+                <p class="subtitle">Complete Collection of Rendered C4 Architecture Diagrams</p>
+                <a href="index.html" class="nav-back">← Back to Dashboard</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="gallery">
+            <!-- C4 Context Diagrams -->
+            <div class="diagram-section">
+                <h2 class="section-title">C4 Context Diagrams</h2>
+                <div class="diagram-grid">
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Context_diagram_1.png" alt="C4 Context Diagram" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">System Context Diagram</h3>
+                            <p class="diagram-source">Source: C4_Context.md</p>
+                            <p class="diagram-description">Shows the Oracle to SQL Server Conversion Toolkit and its relationship with external entities including users, databases, and configuration sources.</p>
+                            <a href="C4_Context.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Dashboard_diagram_1.png" alt="C4 Dashboard Context" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Dashboard Context View</h3>
+                            <p class="diagram-source">Source: C4_Dashboard.md</p>
+                            <p class="diagram-description">System context diagram from the C4 Dashboard documentation.</p>
+                            <a href="C4_Dashboard.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Beautiful_C4_Viewer_diagram_1.png" alt="Beautiful C4 Viewer Context" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Beautiful Viewer Context</h3>
+                            <p class="diagram-source">Source: Beautiful_C4_Viewer.md</p>
+                            <p class="diagram-description">System context diagram from the Beautiful C4 Viewer documentation.</p>
+                            <a href="Beautiful_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Enhanced_C4_Viewer_diagram_1.png" alt="Enhanced C4 Viewer Context" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Enhanced Viewer Context</h3>
+                            <p class="diagram-source">Source: Enhanced_C4_Viewer.md</p>
+                            <p class="diagram-description">System context diagram from the Enhanced C4 Viewer documentation.</p>
+                            <a href="Enhanced_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- C4 Container Diagrams -->
+            <div class="diagram-section">
+                <h2 class="section-title">C4 Container Diagrams</h2>
+                <div class="diagram-grid">
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Container_diagram_1.png" alt="C4 Container Diagram" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Container View</h3>
+                            <p class="diagram-source">Source: C4_Container.md</p>
+                            <p class="diagram-description">Breaks down the system into its main technical building blocks showing relationships between components.</p>
+                            <a href="C4_Container.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Dashboard_diagram_2.png" alt="C4 Dashboard Container" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Dashboard Container View</h3>
+                            <p class="diagram-source">Source: C4_Dashboard.md</p>
+                            <p class="diagram-description">Container diagram from the C4 Dashboard documentation.</p>
+                            <a href="C4_Dashboard.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Beautiful_C4_Viewer_diagram_2.png" alt="Beautiful C4 Viewer Container" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Beautiful Viewer Container</h3>
+                            <p class="diagram-source">Source: Beautiful_C4_Viewer.md</p>
+                            <p class="diagram-description">Container diagram from the Beautiful C4 Viewer documentation.</p>
+                            <a href="Beautiful_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Enhanced_C4_Viewer_diagram_2.png" alt="Enhanced C4 Viewer Container" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Enhanced Viewer Container</h3>
+                            <p class="diagram-source">Source: Enhanced_C4_Viewer.md</p>
+                            <p class="diagram-description">Container diagram from the Enhanced C4 Viewer documentation.</p>
+                            <a href="Enhanced_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- C4 Component Diagrams -->
+            <div class="diagram-section">
+                <h2 class="section-title">C4 Component Diagrams</h2>
+                <div class="diagram-grid">
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Component_diagram_1.png" alt="C4 Component Diagram" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Component View</h3>
+                            <p class="diagram-source">Source: C4_Component.md</p>
+                            <p class="diagram-description">Provides a detailed view of the Conversion Engine container showing internal components and relationships.</p>
+                            <a href="C4_Component.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Dashboard_diagram_3.png" alt="C4 Dashboard Component" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Dashboard Component View</h3>
+                            <p class="diagram-source">Source: C4_Dashboard.md</p>
+                            <p class="diagram-description">Component diagram from the C4 Dashboard documentation.</p>
+                            <a href="C4_Dashboard.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Beautiful_C4_Viewer_diagram_3.png" alt="Beautiful C4 Viewer Component" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Beautiful Viewer Component</h3>
+                            <p class="diagram-source">Source: Beautiful_C4_Viewer.md</p>
+                            <p class="diagram-description">Component diagram from the Beautiful C4 Viewer documentation.</p>
+                            <a href="Beautiful_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Enhanced_C4_Viewer_diagram_3.png" alt="Enhanced C4 Viewer Component" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Enhanced Viewer Component</h3>
+                            <p class="diagram-source">Source: Enhanced_C4_Viewer.md</p>
+                            <p class="diagram-description">Component diagram from the Enhanced C4 Viewer documentation.</p>
+                            <a href="Enhanced_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- C4 Deployment Diagrams -->
+            <div class="diagram-section">
+                <h2 class="section-title">C4 Deployment Diagrams</h2>
+                <div class="diagram-grid">
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Deployment_diagram_1.png" alt="C4 Deployment Diagram" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Deployment View</h3>
+                            <p class="diagram-source">Source: C4_Deployment.md</p>
+                            <p class="diagram-description">Shows how the system is deployed across different environments including development and production.</p>
+                            <a href="C4_Deployment.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Dashboard_diagram_4.png" alt="C4 Dashboard Deployment" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Dashboard Deployment View</h3>
+                            <p class="diagram-source">Source: C4_Dashboard.md</p>
+                            <p class="diagram-description">Deployment diagram from the C4 Dashboard documentation.</p>
+                            <a href="C4_Dashboard.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Beautiful_C4_Viewer_diagram_4.png" alt="Beautiful C4 Viewer Deployment" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Beautiful Viewer Deployment</h3>
+                            <p class="diagram-source">Source: Beautiful_C4_Viewer.md</p>
+                            <p class="diagram-description">Deployment diagram from the Beautiful C4 Viewer documentation.</p>
+                            <a href="Beautiful_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Enhanced_C4_Viewer_diagram_4.png" alt="Enhanced C4 Viewer Deployment" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Enhanced Viewer Deployment</h3>
+                            <p class="diagram-source">Source: Enhanced_C4_Viewer.md</p>
+                            <p class="diagram-description">Deployment diagram from the Enhanced C4 Viewer documentation.</p>
+                            <a href="Enhanced_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Diagrams -->
+            <div class="diagram-section">
+                <h2 class="section-title">Additional Architecture Diagrams</h2>
+                <div class="diagram-grid">
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Dashboard_diagram_5.png" alt="Plugin Architecture" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Plugin Architecture</h3>
+                            <p class="diagram-source">Source: C4_Dashboard.md</p>
+                            <p class="diagram-description">Shows the plugin architecture design pattern used in the system.</p>
+                            <a href="C4_Dashboard.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Dashboard_diagram_6.png" alt="Hierarchical Configuration" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Hierarchical Configuration</h3>
+                            <p class="diagram-source">Source: C4_Dashboard.md</p>
+                            <p class="diagram-description">Illustrates the hierarchical configuration system.</p>
+                            <a href="C4_Dashboard.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/C4_Dashboard_diagram_7.png" alt="Diagnostic Approach" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Diagnostic-Driven Approach</h3>
+                            <p class="diagram-source">Source: C4_Dashboard.md</p>
+                            <p class="diagram-description">Shows the diagnostic-driven approach used in the system.</p>
+                            <a href="C4_Dashboard.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-card">
+                        <img src="../diagrams/Enhanced_C4_Viewer_diagram_5.png" alt="Core Pipeline" class="diagram-image">
+                        <div class="diagram-info">
+                            <h3 class="diagram-title">Core Conversion Pipeline</h3>
+                            <p class="diagram-source">Source: Enhanced_C4_Viewer.md</p>
+                            <p class="diagram-description">Illustrates the core conversion pipeline flow.</p>
+                            <a href="Enhanced_C4_Viewer.md" class="btn">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Oracle to SQL Server Conversion Toolkit - C4 Architecture Documentation</p>
+            <p>This diagram gallery provides a comprehensive view of all rendered architecture diagrams.</p>
+        </div>
+    </footer>
+</body>
+</html>

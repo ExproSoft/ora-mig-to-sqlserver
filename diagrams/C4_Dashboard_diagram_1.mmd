@@ -1,0 +1,20 @@
+graph TB
+    subgraph "Enterprise"
+        A[Database Administrator] -->|"Uses"| B(Oracle to SQL Server<br/>Conversion Toolkit)
+        C[DevOps Engineer] -->|"Uses"| B
+        D[Development Team] -->|"Uses"| B
+    end
+    
+    B -->|"Converts Oracle<br/>Artifacts"| E[(Oracle Database<br/>Artifacts)]
+    B -->|"Generates SQL<br/>Server Artifacts"| F[(SQL Server<br/>Database)]
+    B -->|"Loads Plugins"| G[Plugin Repository]
+    B -->|"Reads Configuration"| H[Configuration<br/>Files]
+    
+    style A fill:#FFE4C4,stroke:#333
+    style C fill:#FFE4C4,stroke:#333
+    style D fill:#FFE4C4,stroke:#333
+    style E fill:#87CEEB,stroke:#333
+    style F fill:#87CEEB,stroke:#333
+    style G fill:#98FB98,stroke:#333
+    style H fill:#98FB98,stroke:#333
+    style B fill:#FFB6C1,stroke:#333
